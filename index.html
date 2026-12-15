@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tour de Prioridades — Ejecución Diaria 360°</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ================= BARRA SUPERIOR (SOLO PANTALLA) ================= -->
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L3 7l9 5 9-5-9-5z"/>
+            <path d="M3 17l9 5 9-5"/>
+            <path d="M3 12l9 5 9-5"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title-row">
+            <h1>TOUR DE PRIORIDADES</h1>
+            <span class="badge-pill">EJECUCIÓN DIARIA 360°</span>
+          </div>
+          <p class="brand-subtitle">Metodología de liderazgo · <strong>“Lo que no se registra, no se gestiona.”</strong></p>
+        </div>
+      </div>
+
+      <div class="topbar-meta">
+        <div class="clock-widget" title="Fecha, día y hora actual de ejecución">
+          <svg class="clock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+          <div>
+            <div id="liveDate" class="clock-date">Cargando fecha...</div>
+            <div id="liveTime" class="clock-time">--:--:--</div>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button id="btnHistory" class="btn btn-ghost" type="button" title="Ver historial de tours diarios">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v5h5"/><path d="M3.05 13A9 9 0 1 0 6 5.3L3 8"/><path d="M12 7v5l4 2"/></svg>
+            <span>Historial</span>
+            <span id="historyCount" class="count-chip">0</span>
+          </button>
+          <button id="btnPreviewPdf" class="btn btn-outline" type="button" title="Previsualizar reporte diario">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            <span>Vista PDF</span>
+          </button>
+          <button id="btnDownloadPdf" class="btn btn-primary" type="button" title="Generar y descargar PDF diario">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+            <span>Generar PDF Diario</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= CONTENIDO PRINCIPAL ================= -->
+  <main class="container no-print">
+
+    <!-- 1. OBJETIVO Y RUTA DE EJECUCIÓN (5 PASOS) -->
+    <section class="card methodology-card">
+      <div class="methodology-header">
+        <div>
+          <span class="eyebrow">Cultura de Excelencia &amp; Mentalidad de Dueño</span>
+          <h2>Objetivo del Tour de Prioridades</h2>
+          <p class="objective-text">
+            Asegurar una ejecución perfecta de todas las áreas del almacén mediante una <strong>revisión 360° al inicio del turno</strong>, enfocada en lo que el cliente ve y percibe. Buscamos mejoramiento continuo, cultura de excelencia y mentalidad de dueño.
+          </p>
+        </div>
+        <div class="methodology-header-actions">
+          <button id="btnNewTour" class="btn btn-secondary btn-sm" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>Nuevo Tour</span>
+          </button>
+          <button id="btnSaveHistory" class="btn btn-success btn-sm" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+            <span>Guardar en Historial</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="steps-strip" aria-label="Cómo ejecutar el Tour de Prioridades">
+        <div class="step-pill" id="stepIndicator1">
+          <span class="step-num">1</span>
+          <div>
+            <strong>Mirada de cliente</strong>
+            <span>Recorrer todas las áreas</span>
+          </div>
+        </div>
+        <div class="step-pill" id="stepIndicator2">
+          <span class="step-num">2</span>
+          <div>
+            <strong>Registrar todo</strong>
+            <span>Evaluación 360° digital</span>
+          </div>
+        </div>
+        <div class="step-pill" id="stepIndicator3">
+          <span class="step-num">3</span>
+          <div>
+            <strong>Priorizar impacto</strong>
+            <span>Enfoque en el cliente</span>
+          </div>
+        </div>
+        <div class="step-pill" id="stepIndicator4">
+          <span class="step-num">4</span>
+          <div>
+            <strong>Asignar y ejecutar</strong>
+            <span>Acción inmediata</span>
+          </div>
+        </div>
+        <div class="step-pill" id="stepIndicator5">
+          <span class="step-num">5</span>
+          <div>
+            <strong>Trazabilidad</strong>
+            <span>Entrega al siguiente turno</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. DATOS DEL TURNO Y LÍDER + TABLERO KPI -->
+    <div class="grid-two-asymmetric">
+      <!-- Datos del Tour -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <span class="eyebrow">Identificación del Recorrido</span>
+            <h3>Datos de Ejecución Diaria</h3>
+          </div>
+          <button id="btnStampTime" class="btn btn-ghost btn-xs" type="button" title="Actualizar fecha y hora de ejecución al momento actual">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            <span>Sellar hora actual</span>
+          </button>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="inputStore">Almacén / Tienda <span class="req">*</span></label>
+            <input id="inputStore" type="text" placeholder="Ej. Almacén Centro #04" autocomplete="off" />
+          </div>
+          <div class="form-field">
+            <label for="inputLeader">Nombre del Líder <span class="req">*</span></label>
+            <input id="inputLeader" type="text" placeholder="Ej. Carolina Méndez" autocomplete="off" />
+          </div>
+          <div class="form-field">
+            <label for="inputRole">Cargo / Liderazgo <span class="req">*</span></label>
+            <select id="inputRole">
+              <option value="Gerente">Gerente</option>
+              <option value="Subgerente">Subgerente</option>
+              <option value="Jefe de Negocio">Jefe de Negocio</option>
+              <option value="Líder de Área">Líder de Área</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="inputShift">Turno de Revisión</label>
+            <select id="inputShift">
+              <option value="Apertura (Inicio de Turno)">Apertura (Inicio de Turno)</option>
+              <option value="Intermedio">Intermedio</option>
+              <option value="Cierre">Cierre</option>
+            </select>
+          </div>
+          <div class="form-field form-field-full">
+            <label>Fecha, Día y Hora de Inicio del Tour</label>
+            <div class="timestamp-box">
+              <div class="timestamp-info">
+                <span class="dot-live"></span>
+                <span id="tourTimestampLabel">—</span>
+              </div>
+              <span id="tourCodeBadge" class="code-badge">ID: —</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- KPIs en Tiempo Real -->
+      <section class="card kpi-panel">
+        <div class="card-header">
+          <div>
+            <span class="eyebrow">Diagnóstico en Vivo</span>
+            <h3>Indicadores Tienda Perfecta</h3>
+          </div>
+          <span id="storeStatusBadge" class="status-badge status-neutral">Sin evaluar</span>
+        </div>
+
+        <div class="score-hero">
+          <div class="score-ring-wrap">
+            <svg class="score-ring" viewBox="0 0 120 120">
+              <circle class="ring-bg" cx="60" cy="60" r="52"/>
+              <circle id="scoreRingFill" class="ring-fill" cx="60" cy="60" r="52" stroke-dasharray="326.73" stroke-dashoffset="326.73"/>
+            </svg>
+            <div class="score-ring-text">
+              <strong id="kpiScore">0%</strong>
+              <span>Cumplimiento 360°</span>
+            </div>
+          </div>
+          <div class="kpi-stats-grid">
+            <div class="kpi-mini">
+              <span class="kpi-mini-label">Ítems evaluados</span>
+              <strong id="kpiEvaluated" class="kpi-mini-value">0 / 16</strong>
+            </div>
+            <div class="kpi-mini">
+              <span class="kpi-mini-label">Hallazgos registrados</span>
+              <strong id="kpiFindingsTotal" class="kpi-mini-value">0</strong>
+            </div>
+            <div class="kpi-mini kpi-danger">
+              <span class="kpi-mini-label">Prioridad Alta</span>
+              <strong id="kpiFindingsHigh" class="kpi-mini-value">0</strong>
+            </div>
+            <div class="kpi-mini kpi-success">
+              <span class="kpi-mini-label">Ejecutados</span>
+              <strong id="kpiFindingsDone" class="kpi-mini-value">0 (0%)</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="pillar-bars" id="pillarSummaryBars">
+          <!-- Renderizado dinámicamente -->
+        </div>
+      </section>
+    </div>
+
+    <!-- 3. REVISIÓN 360° — LOS 5 PILARES -->
+    <section class="section-block">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">Paso 1 y 2 · Revisión 360° con Mirada de Cliente</span>
+          <h2>¿Qué debemos revisar? — 5 Pilares Clave</h2>
+        </div>
+        <div class="section-heading-actions">
+          <button id="btnMarkAllOk" class="btn btn-ghost btn-sm" type="button" title="Marcar todos los ítems pendientes como Cumple">
+            Marcar pendientes como OK
+          </button>
+        </div>
+      </div>
+
+      <div id="pillarsContainer" class="pillars-grid">
+        <!-- Renderizado dinámicamente por app.js -->
+      </div>
+    </section>
+
+    <!-- 4. GESTIÓN DE HALLAZGOS, PRIORIDADES Y EJECUCIÓN INMEDIATA -->
+    <section class="card section-block" id="findingsSection">
+      <div class="card-header findings-header">
+        <div>
+          <span class="eyebrow">Paso 3 y 4 · Priorizar, Asignar y Ejecutar de Inmediato</span>
+          <h2>Registro Diario de Hallazgos y Acciones Prioritarias</h2>
+        </div>
+        <button id="btnOpenFindingModal" class="btn btn-primary" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span>Registrar Hallazgo</span>
+        </button>
+      </div>
+
+      <!-- Barra de filtros -->
+      <div class="filters-bar">
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="filterSearch" type="search" placeholder="Buscar por área, hallazgo o responsable..." />
+        </div>
+        <select id="filterPillar" aria-label="Filtrar por pilar">
+          <option value="all">Todos los pilares</option>
+          <option value="limpieza">1. Limpieza y ambiente</option>
+          <option value="infraestructura">2. Infraestructura</option>
+          <option value="exhibicion">3. Exhibición</option>
+          <option value="circulacion">4. Circulación</option>
+          <option value="impacto">5. Impacto visual</option>
+        </select>
+        <select id="filterPriority" aria-label="Filtrar por prioridad">
+          <option value="all">Todas las prioridades</option>
+          <option value="Alta">Prioridad Alta</option>
+          <option value="Media">Prioridad Media</option>
+          <option value="Baja">Prioridad Baja</option>
+        </select>
+        <select id="filterStatus" aria-label="Filtrar por estado">
+          <option value="all">Todos los estados</option>
+          <option value="Pendiente">Pendiente</option>
+          <option value="En Proceso">En Proceso</option>
+          <option value="Ejecutado">Ejecutado</option>
+        </select>
+      </div>
+
+      <!-- Lista / Tabla de hallazgos -->
+      <div id="findingsListContainer">
+        <!-- Renderizado dinámicamente -->
+      </div>
+    </section>
+
+    <!-- 5. SEGUIMIENTO Y TRAZABILIDAD PARA EL SIGUIENTE TURNO -->
+    <section class="card section-block">
+      <div class="card-header">
+        <div>
+          <span class="eyebrow">Paso 5 · Seguimiento y Continuidad Operativa</span>
+          <h2>Trazabilidad y Entrega al Siguiente Turno</h2>
+        </div>
+        <span id="closedBadge" class="status-badge status-neutral">Tour en curso</span>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-field form-field-full">
+          <label for="inputHandoverNotes">Observaciones generales, pendientes críticos y acuerdos para el siguiente turno</label>
+          <textarea id="inputHandoverNotes" rows="3" placeholder="Registre novedades clave, mantenimientos solicitados, pendientes que continúan en el próximo turno o reconocimientos al equipo..."></textarea>
+        </div>
+        <div class="form-field">
+          <label for="inputNextLeader">Líder que recibe el siguiente turno</label>
+          <input id="inputNextLeader" type="text" placeholder="Nombre del líder entrante" autocomplete="off" />
+        </div>
+        <div class="form-field">
+          <label for="inputNextRole">Cargo de quien recibe</label>
+          <select id="inputNextRole">
+            <option value="Gerente">Gerente</option>
+            <option value="Subgerente">Subgerente</option>
+            <option value="Jefe de Negocio">Jefe de Negocio</option>
+            <option value="Líder de Área">Líder de Área</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="handover-footer">
+        <div class="handover-timestamp">
+          <span id="closedTimestampText">El tour aún no ha sido cerrado formalmente.</span>
+        </div>
+        <div class="handover-actions">
+          <button id="btnCloseTour" class="btn btn-secondary" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Finalizar y Sellar Tour</span>
+          </button>
+          <button id="btnBottomPdf" class="btn btn-primary" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+            <span>Descargar PDF Diario</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <span><strong>Tour de Prioridades</strong> — Revisión 360° diaria · Los datos se guardan automáticamente en este navegador.</span>
+      <div class="footer-links">
+        <button id="btnExportJson" class="link-btn" type="button">Exportar respaldo (.json)</button>
+        <span>·</span>
+        <label class="link-btn" for="inputImportJson">Importar respaldo</label>
+        <input id="inputImportJson" type="file" accept="application/json" hidden />
+      </div>
+    </footer>
+  </main>
+
+  <!-- ================= MODAL: REGISTRAR / EDITAR HALLAZGO ================= -->
+  <div id="findingModal" class="modal-backdrop no-print" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="findingModalTitle">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow">Lo que no se registra, no se gestiona</span>
+          <h3 id="findingModalTitle">Registrar Hallazgo y Acción</h3>
+        </div>
+        <button class="icon-close" data-close-modal="findingModal" aria-label="Cerrar">&times;</button>
+      </div>
+      <form id="findingForm" class="modal-body">
+        <input type="hidden" id="findingId" />
+
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="findingPillar">Pilar de revisión <span class="req">*</span></label>
+            <select id="findingPillar" required>
+              <option value="limpieza">1. Limpieza y ambiente</option>
+              <option value="infraestructura">2. Infraestructura</option>
+              <option value="exhibicion">3. Exhibición</option>
+              <option value="circulacion">4. Circulación</option>
+              <option value="impacto">5. Impacto visual</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="findingArea">Área / Sección del almacén <span class="req">*</span></label>
+            <input id="findingArea" type="text" list="areaSuggestions" required placeholder="Ej. Entrada principal, Pasillo 3, Cajas..." />
+            <datalist id="areaSuggestions">
+              <option value="Entrada principal"></option>
+              <option value="Zona de cajas / Check-out"></option>
+              <option value="Pasillo central"></option>
+              <option value="Exhibición promocional"></option>
+              <option value="Vitrinas y fachada"></option>
+              <option value="Baños clientes"></option>
+              <option value="Probadores / Servicio al cliente"></option>
+              <option value="Bodega / Trastienda"></option>
+            </datalist>
+          </div>
+
+          <div class="form-field form-field-full">
+            <label for="findingDescription">Hallazgo detectado (mirada de cliente) <span class="req">*</span></label>
+            <textarea id="findingDescription" rows="2" required placeholder="Describe claramente qué percibe el cliente (ej. Piso con pegostres junto a la cabecera y hablador de precio vencido)."></textarea>
+          </div>
+
+          <div class="form-field form-field-full">
+            <label for="findingAction">Acción inmediata a ejecutar <span class="req">*</span></label>
+            <input id="findingAction" type="text" required placeholder="Ej. Limpiar residuos de adhesivo, brillar piso y actualizar POP vigente." />
+          </div>
+
+          <div class="form-field">
+            <label for="findingPriority">Prioridad (Impacto al cliente) <span class="req">*</span></label>
+            <select id="findingPriority" required>
+              <option value="Alta">Alta — Impacto directo / Crítico</option>
+              <option value="Media">Media — Atención en el turno</option>
+              <option value="Baja">Baja — Mejora continua</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="findingAssignee">Responsable asignado <span class="req">*</span></label>
+            <input id="findingAssignee" type="text" required placeholder="Nombre del colaborador responsable" />
+          </div>
+
+          <div class="form-field">
+            <label for="findingStatus">Estado actual</label>
+            <select id="findingStatus">
+              <option value="Pendiente">Pendiente</option>
+              <option value="En Proceso">En Proceso</option>
+              <option value="Ejecutado">Ejecutado</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="findingPhoto">Evidencia fotográfica (opcional)</label>
+            <input id="findingPhoto" type="file" accept="image/*" capture="environment" />
+          </div>
+
+          <div id="photoPreviewWrap" class="form-field form-field-full photo-preview-wrap" hidden>
+            <img id="findingPhotoPreview" alt="Vista previa de evidencia" />
+            <button id="btnRemovePhoto" type="button" class="btn btn-ghost btn-xs">Quitar foto</button>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="findingModal">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar Hallazgo</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: HISTORIAL DE TOURS DIARIOS ================= -->
+  <div id="historyModal" class="modal-backdrop no-print" hidden>
+    <div class="modal modal-lg" role="dialog" aria-modal="true" aria-labelledby="historyModalTitle">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow">Archivo de Trazabilidad</span>
+          <h3 id="historyModalTitle">Historial de Tours Diarios</h3>
+        </div>
+        <button class="icon-close" data-close-modal="historyModal" aria-label="Cerrar">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="historyList" class="history-list">
+          <!-- Renderizado dinámicamente -->
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost" data-close-modal="historyModal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: VISTA PREVIA DE REPORTE PDF DIARIO ================= -->
+  <div id="pdfPreviewModal" class="modal-backdrop no-print" hidden>
+    <div class="modal modal-xl" role="dialog" aria-modal="true" aria-labelledby="pdfPreviewTitle">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow">Documento Oficial Diario</span>
+          <h3 id="pdfPreviewTitle">Vista Previa — Reporte PDF Diario</h3>
+        </div>
+        <div class="modal-header-actions">
+          <button id="btnModalPrintPdf" class="btn btn-outline btn-sm" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            <span>Imprimir / Guardar PDF</span>
+          </button>
+          <button id="btnModalDownloadPdf" class="btn btn-primary btn-sm" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Descargar Archivo .PDF</span>
+          </button>
+          <button class="icon-close" data-close-modal="pdfPreviewModal" aria-label="Cerrar">&times;</button>
+        </div>
+      </div>
+      <div class="modal-body preview-scroll-body">
+        <div id="pdfPreviewSheet" class="pdf-sheet">
+          <!-- Renderizado dinámicamente -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: LIGHTBOX DE FOTO ================= -->
+  <div id="photoLightbox" class="modal-backdrop no-print" hidden>
+    <div class="lightbox-box">
+      <button class="icon-close lightbox-close" data-close-modal="photoLightbox" aria-label="Cerrar">&times;</button>
+      <img id="lightboxImg" alt="Evidencia fotográfica ampliada" />
+      <p id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <!-- ================= ÁREA DEDICADA DE IMPRESIÓN / PDF VECTORIAL ================= -->
+  <section id="printReportRoot" class="print-only" aria-hidden="true"></section>
+
+  <!-- ================= NOTIFICACIONES TOAST ================= -->
+  <div id="toastContainer" class="toast-container no-print" aria-live="polite"></div>
+
+  <!-- Script principal al final del body para ejecución inmediata (sin bloqueo por CDN) -->
+  <script src="app.js"></script>
+</body>
+</html>
